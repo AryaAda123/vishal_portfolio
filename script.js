@@ -14,7 +14,7 @@ const resources = [
     title: "Sample Banner / Graphic",
     tag: "IMAGE",
     description: "High-resolution graphic ready to view or download.",
-    fileUrl: "images/sample-banner.png"
+    fileUrl: "vishal.jpeg"
   },
 
   // Excel Section (apni excel files folder me rakh kar path update karein)
