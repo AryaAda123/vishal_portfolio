@@ -23,7 +23,7 @@ const resources = [
     title: "Interview & Study Tracker",
     tag: "EXCEL",
     description: "Spreadsheet tracker for topics, status, and notes.",
-    fileUrl: "sheets/study-tracker.xlsx"
+    fileUrl: "UI_UX_3_Month_Roadmap.xlsx"
   }
 ];
 
