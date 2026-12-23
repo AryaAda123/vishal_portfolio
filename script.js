@@ -1,75 +1,146 @@
-// Yahan apni PDF files ki details add karein
-const pdfFiles = [
+const resources = [
+  // PDF Section
   {
-    title: "Vishal Patel - Resume",
-    category: "Resume",
-    description: "Updated Salesforce Developer Resume (Apex, LWC, Admin, Flows).",
-    fileUrl: "pdfs/my-resume.pdf"
+    type: "pdf",
+    title: "UI/UX Beginner to Advanced Notes",
+    tag: "PDF",
+    description: "Complete UI/UX notes from basics to advanced concepts.",
+    fileUrl: "UI_UX_Beginner_to_Advanced_Notes.pdf"
   },
+
+  // Image Section (apni images folder me rakh kar path update karein)
   {
-    title: "Salesforce Apex & LWC Notes",
-    category: "Study Guide",
-    description: "Important concepts, governor limits, and interview questions.",
-    fileUrl: "pdfs/apex-notes.pdf"
+    type: "image",
+    title: "Sample Banner / Graphic",
+    tag: "IMAGE",
+    description: "High-resolution graphic ready to view or download.",
+    fileUrl: "images/sample-banner.png"
+  },
+
+  // Excel Section (apni excel files folder me rakh kar path update karein)
+  {
+    type: "excel",
+    title: "Interview & Study Tracker",
+    tag: "EXCEL",
+    description: "Spreadsheet tracker for topics, status, and notes.",
+    fileUrl: "sheets/study-tracker.xlsx"
   }
 ];
 
 const pdfGrid = document.getElementById("pdfGrid");
+const imageGrid = document.getElementById("imageGrid");
+const excelGrid = document.getElementById("excelGrid");
+
+const pdfCount = document.getElementById("pdfCount");
+const imageCount = document.getElementById("imageCount");
+const excelCount = document.getElementById("excelCount");
+
 const searchInput = document.getElementById("searchInput");
-const pdfUploadInput = document.getElementById("pdfUploadInput");
+const fileUploadInput = document.getElementById("fileUploadInput");
+const tabButtons = document.querySelectorAll(".tab-btn");
 
-function renderPDFs(list) {
-  pdfGrid.innerHTML = "";
+let activeFilter = "all";
 
-  if (list.length === 0) {
-    pdfGrid.innerHTML = `<p style="color:#94a3b8;">No PDFs found matching your search.</p>`;
-    return;
-  }
+function createCard(item) {
+  const card = document.createElement("div");
+  card.className = "resource-card";
 
-  list.forEach((pdf) => {
-    const card = document.createElement("div");
-    card.className = "pdf-card";
-    card.innerHTML = `
-      <div>
-        <span class="pdf-tag">${pdf.category}</span>
-        <h3>${pdf.title}</h3>
-        <p>${pdf.description}</p>
-      </div>
-      <div class="card-actions">
-        <a href="${pdf.fileUrl}" target="_blank" class="btn-view">View</a>
-        <a href="${pdf.fileUrl}" download class="btn-download">Download PDF</a>
-      </div>
-    `;
-    pdfGrid.appendChild(card);
+  const previewHtml =
+    item.type === "image"
+      ? `<div class="thumb-wrap"><img src="${item.fileUrl}" alt="${item.title}" onerror="this.parentElement.style.display='none'" /></div>`
+      : "";
+
+  card.innerHTML = `
+    <div>
+      ${previewHtml}
+      <span class="tag tag-${item.type}">${item.tag}</span>
+      <h3>${item.title}</h3>
+      <p>${item.description}</p>
+    </div>
+    <div class="card-actions">
+      <a href="${item.fileUrl}" target="_blank" rel="noopener" class="btn-view">Open</a>
+      <a href="${item.fileUrl}" download class="btn-download">Download</a>
+    </div>
+  `;
+  return card;
+}
+
+function renderAll() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  const filtered = resources.filter((item) => {
+    const matchesSearch =
+      !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.tag.toLowerCase().includes(query);
+    return matchesSearch;
+  });
+
+  const pdfs = filtered.filter((i) => i.type === "pdf");
+  const images = filtered.filter((i) => i.type === "image");
+  const excels = filtered.filter((i) => i.type === "excel");
+
+  fillGrid(pdfGrid, pdfCount, pdfs, "No PDF files found.");
+  fillGrid(imageGrid, imageCount, images, "No image files added yet.");
+  fillGrid(excelGrid, excelCount, excels, "No Excel files added yet.");
+
+  document.querySelectorAll(".resource-block").forEach((block) => {
+    const type = block.dataset.type;
+    block.style.display = activeFilter === "all" || activeFilter === type ? "block" : "none";
   });
 }
 
-// Search Filter
-searchInput.addEventListener("input", (e) => {
-  const query = e.target.value.toLowerCase();
-  const filtered = pdfFiles.filter(
-    (pdf) =>
-      pdf.title.toLowerCase().includes(query) ||
-      pdf.category.toLowerCase().includes(query) ||
-      pdf.description.toLowerCase().includes(query)
-  );
-  renderPDFs(filtered);
+function fillGrid(gridEl, countEl, items, emptyText) {
+  gridEl.innerHTML = "";
+  countEl.textContent = items.length;
+
+  if (items.length === 0) {
+    gridEl.innerHTML = `<p class="empty-msg">${emptyText}</p>`;
+    return;
+  }
+  items.forEach((item) => gridEl.appendChild(createCard(item)));
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderAll();
+  });
 });
 
-// Local Preview Feature (Sirf aapke browser me check karne ke liye)
-pdfUploadInput.addEventListener("change", (e) => {
+searchInput.addEventListener("input", renderAll);
+
+fileUploadInput.addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
 
+  const lower = file.name.toLowerCase();
+  let type = "pdf";
+  let tag = "PDF";
+
+  if (file.type.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/.test(lower)) {
+    type = "image";
+    tag = "IMAGE";
+  } else if (/\.(xlsx|xls|csv)$/.test(lower)) {
+    type = "excel";
+    tag = "EXCEL";
+  }
+
   const tempUrl = URL.createObjectURL(file);
-  pdfFiles.unshift({
-    title: file.name.replace(".pdf", ""),
-    category: "Preview (Local)",
-    description: "Temporary preview. Upload this file to GitHub /pdfs folder to make it live for everyone.",
+  resources.unshift({
+    type,
+    tag,
+    title: file.name,
+    description: "Local preview only. Add this file to GitHub & script.js for public download.",
     fileUrl: tempUrl
   });
-  renderPDFs(pdfFiles);
+
+  activeFilter = type;
+  tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === type));
+  renderAll();
 });
 
-// Initial load
-renderPDFs(pdfFiles);
+renderAll();
