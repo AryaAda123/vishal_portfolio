@@ -5,7 +5,7 @@ const resources = [
     title: "UI/UX Beginner to Advanced Notes",
     tag: "PDF",
     description: "Complete UI/UX notes from basics to advanced concepts.",
-    fileUrl: "UI_UX_Beginner_to_Advanced_Notes.pdf"
+    fileUrl: "UI_UX_Beginner_to_Advanced_Notes1.pdf"
   },
 
   // Image Section (apni images folder me rakh kar path update karein)
