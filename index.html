@@ -3,68 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vishal Patel | Salesforce Developer Portfolio & Resources</title>
+  <title>Vishal Patel | Portfolio & Resources</title>
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- Header / Navbar -->
   <header class="navbar">
     <div class="container nav-content">
       <div class="logo">VP<span>.dev</span></div>
       <nav>
-        <a href="#about">About</a>
-        <a href="#resources">PDF Resources</a>
+        <a href="#pdf-section">PDFs</a>
+        <a href="#image-section">Images</a>
+        <a href="#excel-section">Excel</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero / Portfolio Section -->
-  <section id="about" class="hero">
+  <section class="hero">
     <div class="container">
       <span class="badge">Salesforce Developer</span>
-      <h1>Hi, I'm Vishal Patel</h1>
+      <h1>Vishal Patel — Resource Hub</h1>
       <p class="subtitle">
-        Building scalable CRM solutions using <strong>Apex, LWC, Flows, HTML, CSS & JavaScript</strong>. 
-        Browse and download my resumes, project guides, and study notes below.
+        Downloadable <strong>PDFs</strong>, <strong>Images</strong>, and <strong>Excel sheets</strong> in separate sections.
       </p>
-      <div class="hero-buttons">
-        <a href="#resources" class="btn btn-primary">Explore PDFs</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- PDF Library Section -->
-  <section id="resources" class="resources-section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2>Documents & PDF Library</h2>
-          <p>Click download to save any file directly to your device.</p>
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-filter="all">All</button>
+          <button class="tab-btn" data-filter="pdf">PDFs</button>
+          <button class="tab-btn" data-filter="image">Images</button>
+          <button class="tab-btn" data-filter="excel">Excel</button>
         </div>
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Search PDF by name or category..." />
-        </div>
+        <input type="text" id="searchInput" placeholder="Search files..." />
       </div>
 
-      <!-- Optional Local Preview Upload -->
       <div class="preview-box">
-        <p><strong>Test Preview:</strong> Check how a new PDF card will look (for local testing only; add files to GitHub <code>/pdfs</code> folder to publish).</p>
+        <span><strong>Local Preview:</strong> Test any PDF, Image, or Excel card before pushing to GitHub.</span>
         <label class="btn btn-secondary">
-          + Preview a PDF
-          <input type="file" id="pdfUploadInput" accept="application/pdf" hidden />
+          + Preview File
+          <input type="file" id="fileUploadInput" accept=".pdf,image/*,.xlsx,.xls,.csv" hidden />
         </label>
       </div>
-
-      <!-- Dynamic PDF Grid -->
-      <div id="pdfGrid" class="pdf-grid">
-        <!-- Cards will load automatically from script.js -->
-      </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <main class="container main-sections">
+    <!-- PDF Section -->
+    <section id="pdf-section" class="resource-block" data-type="pdf">
+      <div class="block-header">
+        <h2>PDF Documents</h2>
+        <span class="count" id="pdfCount">0</span>
+      </div>
+      <div id="pdfGrid" class="card-grid"></div>
+    </section>
+
+    <!-- Image Section -->
+    <section id="image-section" class="resource-block" data-type="image">
+      <div class="block-header">
+        <h2>Images</h2>
+        <span class="count" id="imageCount">0</span>
+      </div>
+      <div id="imageGrid" class="card-grid"></div>
+    </section>
+
+    <!-- Excel Section -->
+    <section id="excel-section" class="resource-block" data-type="excel">
+      <div class="block-header">
+        <h2>Excel Sheets</h2>
+        <span class="count" id="excelCount">0</span>
+      </div>
+      <div id="excelGrid" class="card-grid"></div>
+    </section>
+  </main>
+
   <footer>
     <div class="container">
       <p>© 2026 Vishal Patel | Hosted with GitHub & Vercel</p>
