@@ -20,7 +20,7 @@ const resources = [
   // Excel Section (apni excel files folder me rakh kar path update karein)
   {
     type: "excel",
-    title: "Interview & Study Tracker",
+    title: "Study Tracker",
     tag: "EXCEL",
     description: "Spreadsheet tracker for topics, status, and notes.",
     fileUrl: "UI_UX_3_Month_Roadmap.xlsx"
