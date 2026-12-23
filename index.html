@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishal Patel | Salesforce Developer Portfolio & Resources</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">VP<span>.dev</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#resources">PDF Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Portfolio Section -->
+  <section id="about" class="hero">
+    <div class="container">
+      <span class="badge">Salesforce Developer</span>
+      <h1>Hi, I'm Vishal Patel</h1>
+      <p class="subtitle">
+        Building scalable CRM solutions using <strong>Apex, LWC, Flows, HTML, CSS & JavaScript</strong>. 
+        Browse and download my resumes, project guides, and study notes below.
+      </p>
+      <div class="hero-buttons">
+        <a href="#resources" class="btn btn-primary">Explore PDFs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Library Section -->
+  <section id="resources" class="resources-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Documents & PDF Library</h2>
+          <p>Click download to save any file directly to your device.</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search PDF by name or category..." />
+        </div>
+      </div>
+
+      <!-- Optional Local Preview Upload -->
+      <div class="preview-box">
+        <p><strong>Test Preview:</strong> Check how a new PDF card will look (for local testing only; add files to GitHub <code>/pdfs</code> folder to publish).</p>
+        <label class="btn btn-secondary">
+          + Preview a PDF
+          <input type="file" id="pdfUploadInput" accept="application/pdf" hidden />
+        </label>
+      </div>
+
+      <!-- Dynamic PDF Grid -->
+      <div id="pdfGrid" class="pdf-grid">
+        <!-- Cards will load automatically from script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 Vishal Patel | Hosted with GitHub & Vercel</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
